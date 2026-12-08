@@ -1,0 +1,17 @@
+services:
+  site:
+    build: .
+    container_name: bianca-beauty
+    ports:
+      - "8000:8000"
+    environment:
+      TZ: America/Sao_Paulo
+      DB_PATH: /data/agenda.db
+      # Defina um token para consultar os agendamentos em /admin/agendamentos?token=SEU_TOKEN
+      ADMIN_TOKEN: ""
+    volumes:
+      - agenda_data:/data
+    restart: unless-stopped
+
+volumes:
+  agenda_data:

@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block title %}Contato | Bianca Beauty{% endblock %}
+{% block content %}
+<section class="page-hero"><span class="eyebrow">VAMOS CONVERSAR</span>
+    <h1>Fale com a<br><em>Bianca.</em></h1>
+    <p>Tem dúvidas sobre algum serviço ou quer conversar sobre uma produção especial? Entre em contato.</p>
+</section>
+<section class="contact-layout section-wrap">
+    <div class="contact-card"><span class="eyebrow">BIANCA BEAUTY</span>
+        <h2>Seu próximo<br>momento de beleza.</h2>
+        <p>Para informações, valores de pacotes e dúvidas sobre os serviços, entre em contato com a profissional.</p>
+        <div class="contact-detail"><span>INSTAGRAM</span><strong><a
+                    href="https://www.instagram.com/biancaalvesmakeuphair/"
+                    target="_blank" rel="noopener">@biancaalvesmakeuphair</a></strong></div>
+        <div class="contact-detail"><span>WHATSAPP</span><strong><a href="{{ whatsapp_url }}"
+                    target="_blank" rel="noopener">(31) 9 8498-0880</a></strong></div>
+        <div class="contact-actions">
+            <a class="btn btn-primary" href="{{ url_for('booking') }}">Agendar pelo site ↗</a>
+            <a class="btn btn-whats" href="{{ whatsapp_url }}" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+        </div>
+    </div>
+    <div class="contact-image"><img src="{{ url_for('static', filename='img/b1.webp') }}"
+            alt="Bianca, proprietária da Bianca Beauty">
+        <div class="contact-quote">“Sua beleza merece<br>um cuidado especial.”</div>
+    </div>
+</section>
+{% endblock %}

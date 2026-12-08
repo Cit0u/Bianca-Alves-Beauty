@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f1eb">
+  <meta name="description" content="Bianca Beauty — unhas, maquiagem e beleza.">
+  <title>{% block title %}Bianca Beauty{% endblock %}</title>
+  <script>
+    (() => {
+      let t; try { t = localStorage.getItem('tema'); } catch {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">✿</span><span>Bianca <i>Alves</i> Beauty<small>NAIL DESIGN STUDIO</small></span></a>
+  <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  <nav class="nav">
+    <a class="{{ 'active' if page=='home' else '' }}" href="{{ url_for('home') }}">Início</a>
+    <a class="{{ 'active' if page=='services' else '' }}" href="{{ url_for('services') }}">Serviços</a>
+    <a class="{{ 'active' if page=='portfolio' else '' }}" href="{{ url_for('portfolio') }}">Portfólio</a>
+    <a class="{{ 'active' if page=='contact' else '' }}" href="{{ url_for('contact') }}">Contacto</a>
+    <a class="nav-cta" href="{{ url_for('booking') }}">Agendar <span>↗</span></a>
+  </nav>
+  <button class="theme-toggle" type="button"></button>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer class="footer">
+  <div><a class="brand footer-brand" href="{{ url_for('home') }}"><span class="brand-mark">✿</span><span>Bianca <i>Alves</i> Beauty<small>NAIL DESIGN STUDIO</small></span></a><p>Realçando sua beleza em cada detalhe.</p></div>
+  <div class="footer-links"><a href="{{ url_for('services') }}">Serviços</a><a href="{{ url_for('portfolio') }}">Portfólio</a><a href="{{ url_for('booking') }}">Agendamento</a><a href="{{ url_for('contact') }}">Contacto</a></div>
+  <small class="copyright">© 2026 Bianca Beauty · Feito com carinho</small>
+</footer>
+<script src="{{ asset('js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body></html>

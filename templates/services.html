@@ -1,0 +1,82 @@
+{% extends "base.html" %}{% block title %}Serviços e valores | Bianca Beauty{% endblock %}
+{% block content %}
+<section class="page-hero"><span class="eyebrow">CUIDADO COM INTENÇÃO</span>
+    <h1>Serviços feitos<br>para <em>você.</em></h1>
+    <p>Confira os serviços e valores da Bianca Beauty. Para pacotes especiais, entre em contato.</p>
+</section>
+<section class="services-layout section-wrap">
+    <div class="service-photo"><img src="{{ url_for('static', filename='img/m8.webp') }}"
+            alt="Produção de maquiagem feita na Bianca Beauty"></div>
+    <div class="service-list">
+        <div class="price-group"><span class="service-duration">UNHAS</span>
+            <h2>Alongamento &amp; gel</h2>
+            <article class="service-row">
+                <div>
+                    <h3>Alongamento em gel (molde F1)</h3>
+                </div><strong>R$ 160</strong>
+            </article>
+            <article class="service-row">
+                <div>
+                    <h3>Manutenção</h3>
+                </div><strong>R$ 110</strong>
+            </article>
+            <article class="service-row">
+                <div>
+                    <h3>Banho de gel</h3>
+                </div><strong>R$ 120</strong>
+            </article>
+            <article class="service-row">
+                <div>
+                    <h3>Manutenção</h3>
+                </div><strong>R$ 90</strong>
+            </article>
+        </div>
+        <div class="price-group"><span class="service-duration">MAQUIAGEM &amp; PRODUÇÃO</span>
+            <h2>Momentos especiais</h2>
+            <article class="service-row">
+                <div>
+                    <h3>Maquiagem social</h3>
+                </div><strong>R$ 200</strong>
+            </article>
+            <article class="service-row">
+                <div>
+                    <h3>Maquiagem e penteado social</h3>
+                </div><strong>R$ 380</strong>
+            </article>
+            <article class="service-row">
+                <div>
+                    <h3>Maquiagem e escova modelada</h3>
+                </div><strong>R$ 280</strong>
+            </article>
+            <article class="service-row">
+                <div>
+                    <h3>Maquiagem e definição de cachos</h3>
+                </div><strong>R$ 330</strong>
+            </article>
+            <article class="service-row">
+                <div>
+                    <h3>Noivas — pacotes</h3>
+                </div><strong>A partir de R$ 1.500</strong>
+            </article>
+            <article class="service-row">
+                <div>
+                    <h3>Noiva civil (make e penteado)</h3>
+                </div><strong>R$ 400</strong>
+            </article>
+            <article class="service-row">
+                <div>
+                    <h3>Daminhas</h3>
+                </div><strong>A partir de R$ 180</strong>
+            </article>
+            <article class="service-row">
+                <div>
+                    <h3>Debutante</h3>
+                </div><strong>A partir de R$ 400</strong>
+            </article>
+        </div>
+        <a class="btn btn-primary" href="{{ url_for('booking') }}">Escolher serviço <span>↗</span></a>
+    </div>
+</section>
+<div class="notice section-wrap">✦ <span>Os pacotes de noiva e os serviços com valor inicial são personalizados. Fale
+        com a Bianca para combinar os detalhes.</span></div>
+{% endblock %}
