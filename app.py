@@ -1,15 +1,39 @@
 import os
+import sys
+
+# Permite rodar só com "python3 app.py": prepara a pasta "ambiente" na primeira vez e usa o Python dela.
+# Não afeta o Docker/gunicorn, que apenas importam este arquivo.
+if __name__ == "__main__":
+    pasta = os.path.dirname(os.path.abspath(__file__))
+    ambiente = os.path.join(pasta, "ambiente")
+    python = os.path.join(ambiente, "bin", "python")
+    if os.path.realpath(sys.prefix) != os.path.realpath(ambiente):
+        import subprocess
+
+        pronto = os.path.exists(python) and subprocess.run(
+            [python, "-c", "import flask, tzdata"], capture_output=True
+        ).returncode == 0
+        if not pronto:
+            print("Primeira execução: instalando o que o site precisa...", flush=True)
+            subprocess.check_call([sys.executable, "-m", "venv", "--clear", ambiente])
+            subprocess.check_call(
+                [python, "-m", "pip", "install", "-r", os.path.join(pasta, "requirements.txt")]
+            )
+        os.execv(python, [python, os.path.abspath(__file__), *sys.argv[1:]])
+
+import json
 import re
 import sqlite3
 from datetime import date, datetime, time, timedelta
 from urllib.parse import quote
+from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 from flask import Flask, g, jsonify, render_template, request, url_for
 
 app = Flask(__name__)
 
-DB_PATH = os.environ.get("DB_PATH", "/data/agenda.db")
+DB_PATH = os.environ.get("DB_PATH") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "agenda.db")
 TZ = ZoneInfo(os.environ.get("TZ", "America/Sao_Paulo"))
 ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "")
 
@@ -17,10 +41,16 @@ ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "")
 WHATSAPP_NUMBER = os.environ.get("WHATSAPP_NUMBER", "5531984980880")
 WHATSAPP_TEXT = "Olá, Bianca! Gostaria de agendar um horário."
 
+# Avaliações do Google (Places API). O ID identifica o perfil "Bianca Alves Beauty".
+GOOGLE_PLACE_ID = os.environ.get("GOOGLE_PLACE_ID", "ChIJddQZAsD_rwARiS75sUauXlY")
+GOOGLE_PLACES_API_KEY = os.environ.get("GOOGLE_PLACES_API_KEY", "")
+
 
 @app.context_processor
 def inject_globals():
     return {
+        "reviews_url": f"https://search.google.com/local/reviews?placeid={GOOGLE_PLACE_ID}",
+        "write_review_url": f"https://search.google.com/local/writereview?placeid={GOOGLE_PLACE_ID}",
         "whatsapp_url": f"https://wa.me/{WHATSAPP_NUMBER}?text={quote(WHATSAPP_TEXT)}",
         "whatsapp_base": f"https://wa.me/{WHATSAPP_NUMBER}",
     }
@@ -121,7 +151,17 @@ init_db()
 # ---------- Páginas ----------
 @app.route("/")
 def home():
-    return render_template("index.html", page="home")
+    return render_template("index.html", page="home", depoimentos=ler_depoimentos())
+
+
+def ler_depoimentos():
+    """Depoimentos escolhidos à mão em depoimentos.json: [{"nome": "...", "texto": "...", "nota": 5}]."""
+    try:
+        with open(os.path.join(app.root_path, "depoimentos.json"), encoding="utf-8") as f:
+            return [d for d in json.load(f) if d.get("nome") and d.get("texto")]
+    except (OSError, ValueError, AttributeError, TypeError):
+        app.logger.exception("Não foi possível ler depoimentos.json")
+        return []
 
 
 @app.route("/servicos")
@@ -147,6 +187,40 @@ def contact():
 @app.route("/health")
 def health():
     return jsonify(status="ok")
+
+
+# ---------- Avaliações do Google ----------
+# Buscadas na hora, sem guardar cópia: os termos do Google não permitem armazenar as avaliações.
+@app.route("/api/avaliacoes")
+def api_avaliacoes():
+    if not GOOGLE_PLACES_API_KEY:
+        return jsonify(reviews=[])
+    req = Request(
+        f"https://places.googleapis.com/v1/places/{GOOGLE_PLACE_ID}?languageCode=pt-BR",
+        headers={
+            "X-Goog-Api-Key": GOOGLE_PLACES_API_KEY,
+            "X-Goog-FieldMask": "rating,userRatingCount,reviews",
+        },
+    )
+    try:
+        with urlopen(req, timeout=6) as resp:
+            data = json.load(resp)
+    except (OSError, ValueError):
+        app.logger.exception("Falha ao buscar avaliações do Google")
+        return jsonify(reviews=[]), 502
+
+    reviews = []
+    for r in data.get("reviews", []):
+        autor = r.get("authorAttribution", {})
+        reviews.append({
+            "nome": autor.get("displayName", ""),
+            "foto": autor.get("photoUri", ""),
+            "perfil": autor.get("uri", ""),
+            "nota": r.get("rating", 0),
+            "texto": r.get("text", {}).get("text", ""),
+            "quando": r.get("relativePublishTimeDescription", ""),
+        })
+    return jsonify(nota=data.get("rating"), total=data.get("userRatingCount"), reviews=reviews)
 
 
 # ---------- API de agendamento ----------

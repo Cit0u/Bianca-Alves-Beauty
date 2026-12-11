@@ -9,6 +9,8 @@ services:
       DB_PATH: /data/agenda.db
       # Defina um token para consultar os agendamentos em /admin/agendamentos?token=SEU_TOKEN
       ADMIN_TOKEN: ""
+      # Chave da Places API (New). Defina no arquivo .env, nunca no código.
+      GOOGLE_PLACES_API_KEY: ${GOOGLE_PLACES_API_KEY:-}
     volumes:
       - agenda_data:/data
     restart: unless-stopped

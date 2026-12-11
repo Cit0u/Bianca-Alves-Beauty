@@ -375,7 +375,8 @@ h2 {
 
 .booking-banner {
     padding: 65px 12%;
-    background: var(--sage);
+    background: var(--cream);
+    border-top: 1px solid var(--line);
     display: flex;
     align-items: center;
     justify-content: space-between
@@ -1788,4 +1789,72 @@ img { height: auto; }
 :root[data-theme="dark"] .form-message.error { color:#e69a9a }
 @media (max-width: 600px) {
     :root[data-theme="dark"] .date-picker-field, :root[data-theme="dark"] .time-picker-field { background: none; }
+}
+
+/* Avaliações do Google */
+.reviews { text-align: center; padding-top: 80px; padding-bottom: 80px }
+.reviews h2 { font-family: var(--serif); margin: 8px 0 }
+.reviews-summary, .review-stars { color: var(--sand) }
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin: 24px 0; text-align: left }
+.reviews-grid:empty { margin: 8px 0 }
+.review-card { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); overflow-wrap: anywhere }
+.review-author { display: flex; align-items: center; gap: 10px }
+.review-author img { width: 40px; height: 40px; border-radius: 50% }
+.review-card small, .reviews-source { color: var(--muted) }
+.reviews-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px }
+
+
+/* Depoimentos selecionados */
+.reviews-intro { color: var(--muted); margin: 10px auto 26px; max-width: 560px }
+.reviews-grid { align-items: stretch }
+.review-card { display: flex; flex-direction: column; min-height: 220px; padding: 24px; text-align: left; transition: border-color .2s ease, box-shadow .2s ease }
+.review-card:hover { border-color: var(--sand); box-shadow: 0 10px 28px rgba(80, 55, 40, .07) }
+.review-quote { color: var(--sand); font-family: var(--serif); font-size: 48px; line-height: .8; height: 30px }
+.review-text { color: var(--ink); line-height: 1.7; flex: 1; margin: 12px 0 22px }
+.review-card-footer { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); padding-top: 15px }
+.review-person { display: flex; align-items: center; gap: 10px }
+.review-person > div { display: flex; flex-direction: column; gap: 2px }
+.review-avatar { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--sand); color: white; font-weight: 700 }
+.review-person strong { font-size: .92rem }
+.review-card small, .reviews-source { color: var(--muted); font-size: .78rem }
+.review-services { line-height: 1.5 }
+.reviews-source { margin-top: 8px }
+
+/* ========== Página inicial mais curta ========== */
+.hero-links { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 24px; }
+#avaliacoes { scroll-margin-top: 88px; }
+.hero { min-height: 0; padding-top: 40px; padding-bottom: 48px; }
+.hero-visual { max-width: 340px; }
+.hero-note { margin-top: 28px; }
+.intro { padding-top: 48px; padding-bottom: 48px; }
+.feature-section { padding-top: 56px; padding-bottom: 56px; }
+.feature-grid { max-width: 920px; margin: 0 auto; }
+.reviews { padding-top: 56px; padding-bottom: 56px; }
+.founder { padding-top: 56px; padding-bottom: 56px; }
+.founder-photo { max-width: 280px; }
+
+@media (max-width: 850px) {
+    #avaliacoes { scroll-margin-top: 75px; }
+}
+
+@media (max-width: 600px) {
+    .hero { padding-top: 32px; padding-bottom: 44px; }
+    .hero-copy { padding-bottom: 28px; }
+    .hero h1 { margin: 14px 0; }
+    .hero-visual { max-width: 280px; }
+    .hero-note { display: none; }
+    .intro, .feature-section, .reviews, .founder { padding-top: 44px; padding-bottom: 44px; }
+
+    /* serviços e avaliações deslizam para o lado em vez de empilhar */
+    .feature-grid, .reviews-grid {
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 12px;
+    }
+    .feature-card { flex: 0 0 72%; scroll-snap-align: start; }
+    .feature-card img { height: auto; }
+    .reviews-grid:empty { display: none; }
+    .review-card { flex: 0 0 85%; scroll-snap-align: start; }
 }
